@@ -1,23 +1,7 @@
-from storage import Storage
 from bot import telegram_bot_api
+from bot.catalog import PIZZA_LABELS, make_keyboard
 from bot.handler import Handler, HandlerStatus
-
-PIZZAS = {
-    "margherita": "Маргарита",
-    "pepperoni": "Пепперони",
-    "four_cheese": "Четыре сыра",
-    "hawaiian": "Гавайская",
-    "napoletano": "Наполитано",
-}
-
-
-def pizza_keyboard() -> dict:
-    return {
-        "inline_keyboard": [
-            [{"text": label, "callback_data": code}]
-            for code, label in PIZZAS.items()
-        ]
-    }
+from storage import Storage
 
 
 class StartCommand(Handler):
@@ -38,6 +22,6 @@ class StartCommand(Handler):
         telegram_bot_api.send_message(
             chat_id=chat_id,
             text="Выберите пиццу:",
-            reply_markup=pizza_keyboard(),
+            reply_markup=make_keyboard(PIZZA_LABELS),
         )
         return HandlerStatus.STOP

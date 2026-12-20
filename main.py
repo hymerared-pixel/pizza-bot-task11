@@ -2,7 +2,7 @@ from sqlite_storage import SQLiteStorage
 from bot.dispatcher import Dispatcher
 from bot.long_polling import start_long_polling
 from bot.handlers.start_command import StartCommand
-from bot.handlers.callback_handler import CallbackHandler
+from bot.handlers import PizzaHandler, SizeHandler, DrinkHandler
 
 
 def main():
@@ -10,7 +10,9 @@ def main():
     dispatcher = Dispatcher()
     dispatcher.add_handlers(
         StartCommand(storage),
-        CallbackHandler(storage),
+        PizzaHandler(storage),
+        SizeHandler(storage),
+        DrinkHandler(storage),
     )
     start_long_polling(dispatcher)
 
